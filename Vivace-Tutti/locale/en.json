@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vivace Tutti · Plugin foundation",
+    "description": "Shared compatibility foundation for Vivace plugins: translates DSH interfaces into a stable API so feature plugins depend on the foundation instead of calling DSH directly."
+  }
+}

@@ -1,0 +1,264 @@
+{
+  "format": 1,
+  "title": {
+    "zh": "Vivace · DSH 小插件集",
+    "en": "Vivace · DSH companion plugins"
+  },
+  "description": {
+    "zh": "一个痛点，一个插件：共享底座 Tutti，加注入面板 Prelude、会话回收站 Coda、独奏全屏 Solo。",
+    "en": "One pain point per plugin: shared base Tutti, injection canvas Prelude, session recycle bin Coda, and fullscreen Solo."
+  },
+  "metadata": {
+    "categories": {
+      "core": {
+        "title": {
+          "zh": "底座与兼容",
+          "en": "Core & compatibility"
+        }
+      },
+      "interface": {
+        "title": {
+          "zh": "界面与效率",
+          "en": "Interface & productivity"
+        }
+      }
+    },
+    "labels": {
+      "vivace": {
+        "title": {
+          "zh": "Vivace 家族",
+          "en": "Vivace family"
+        }
+      },
+      "sessions": {
+        "title": {
+          "zh": "会话管理",
+          "en": "Session management"
+        }
+      },
+      "zh-cn": {
+        "title": {
+          "zh": "中文界面",
+          "en": "Chinese UI"
+        }
+      }
+    },
+    "sortKeys": {}
+  },
+  "plugins": [
+    {
+      "name": "dsh-vivace-tutti",
+      "title": {
+        "zh": "Vivace Tutti · 插件底座",
+        "en": "Vivace Tutti · Plugin base"
+      },
+      "description": {
+        "zh": "Vivace 插件共用的底层兼容底座：把 DSH 官方接口转接成稳定调用，并管理会话数据包与会话树。功能插件都依赖它，请先安装。",
+        "en": "Shared compatibility base for Vivace plugins: wraps DSH APIs, manages session data bundles and session trees. Install this first."
+      },
+      "icon": "https://raw.githubusercontent.com/Aaron-Aster/Vivace/main/Vivace-Tutti/icon.svg",
+      "author": "Aaron-Aster",
+      "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Tutti#readme",
+      "repository": {
+        "url": "https://github.com/Aaron-Aster/Vivace",
+        "directory": "Vivace-Tutti"
+      },
+      "metadata": {
+        "category": "core",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "vivace",
+          "tutti",
+          "plugin-base",
+          "compatibility",
+          "session-data",
+          "插件底座",
+          "底座",
+          "会话数据包",
+          "会话列表",
+          "兼容"
+        ],
+        "labels": [
+          "vivace",
+          "sessions",
+          "zh-cn"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.2.1",
+          "publishTimestamp": 1798651502,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-vivace-prelude",
+      "title": {
+        "zh": "Vivace Prelude · 轻量注入面板",
+        "en": "Vivace Prelude · Injection canvas"
+      },
+      "description": {
+        "zh": "轻量注入面板：在当前会话的画布上整理记忆块，把需要长期保留的内容注入系统提示，并按需压缩历史。需要先安装 dsh-vivace-tutti。",
+        "en": "A lightweight injection canvas: arrange memory cards, inject lasting context into the system prompt, and compact history on demand. Requires dsh-vivace-tutti."
+      },
+      "icon": "https://raw.githubusercontent.com/Aaron-Aster/Vivace/main/Vivace-Prelude/icon.svg",
+      "author": "Aaron-Aster",
+      "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Prelude#readme",
+      "repository": {
+        "url": "https://github.com/Aaron-Aster/Vivace",
+        "directory": "Vivace-Prelude"
+      },
+      "metadata": {
+        "category": "interface",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "vivace",
+          "prelude",
+          "prompt-injection",
+          "memory-cards",
+          "compaction",
+          "注入面板",
+          "记忆卡",
+          "记忆块",
+          "系统提示",
+          "历史压缩"
+        ],
+        "labels": [
+          "vivace",
+          "sessions",
+          "zh-cn"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.4.0",
+          "publishTimestamp": 1798651502,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-vivace-coda",
+      "title": {
+        "zh": "Vivace Coda · 会话回收站",
+        "en": "Vivace Coda · Session recycle bin"
+      },
+      "description": {
+        "zh": "会话回收站：把不要的会话移入回收站，可恢复、可彻底删除；子代理和旁支随父会话级联，普通分叉保留，彻底删除时清理 Vivace 会话数据包，不动工作区文件。需要先安装 dsh-vivace-tutti。",
+        "en": "Session recycle bin: move unwanted sessions to a restorable bin, then purge permanently. Subagent and side sessions follow their parent while ordinary forks stay; Vivace session bundles are cleaned on purge and workspace files are never touched. Requires dsh-vivace-tutti."
+      },
+      "icon": "https://raw.githubusercontent.com/Aaron-Aster/Vivace/main/Vivace-Coda/icon.svg",
+      "author": "Aaron-Aster",
+      "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Coda#readme",
+      "repository": {
+        "url": "https://github.com/Aaron-Aster/Vivace",
+        "directory": "Vivace-Coda"
+      },
+      "metadata": {
+        "category": "interface",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "vivace",
+          "coda",
+          "session-trash",
+          "recycle-bin",
+          "delete-session",
+          "会话回收站",
+          "回收站",
+          "删除会话",
+          "恢复会话",
+          "彻底删除",
+          "子代理"
+        ],
+        "labels": [
+          "vivace",
+          "sessions",
+          "zh-cn"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.3.1",
+          "publishTimestamp": 1798651502,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-vivace-solo",
+      "title": {
+        "zh": "Vivace Solo · 独奏全屏",
+        "en": "Vivace Solo · Fullscreen mode"
+      },
+      "description": {
+        "zh": "全屏模式：按 F11 或 Ctrl+Shift+F 让 DSH 窗口进入/退出系统全屏，全屏时右上角提供退出按钮，保留应用/编辑菜单。需要先安装 dsh-vivace-tutti。",
+        "en": "Fullscreen mode: toggle DSH window fullscreen with F11 or Ctrl+Shift+F, with an exit button in the top bar while keeping the app/edit menus. Requires dsh-vivace-tutti."
+      },
+      "icon": "https://raw.githubusercontent.com/Aaron-Aster/Vivace/main/Vivace-Solo/icon.svg",
+      "author": "Aaron-Aster",
+      "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Solo#readme",
+      "repository": {
+        "url": "https://github.com/Aaron-Aster/Vivace",
+        "directory": "Vivace-Solo"
+      },
+      "metadata": {
+        "category": "interface",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "vivace",
+          "solo",
+          "fullscreen",
+          "f11",
+          "独奏全屏",
+          "全屏",
+          "F11",
+          "系统全屏"
+        ],
+        "labels": [
+          "vivace",
+          "zh-cn"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.1",
+          "publishTimestamp": 1798651502,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    }
+  ]
+}

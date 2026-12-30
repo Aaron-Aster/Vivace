@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vivace Solo · Fullscreen",
+    "description": "Fullscreen mode: press F11 or Ctrl+Shift+F to toggle the DSH window's system fullscreen, with a small exit button in the top-right corner while fullscreen. Requires the Vivace Tutti foundation; it does not hide DSH sidebars or change conversation content."
+  }
+}

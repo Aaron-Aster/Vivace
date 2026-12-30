@@ -1,0 +1,6 @@
+# Vivace Solo bundle patch.
+# 宿主端只占一行，用于让插件在底座可用时正常加载并显示在插件页；
+# 真正的全屏行为在浏览器端 client.js。
+- insert:
+    - id: vivace-solo
+      name: dsh-vivace-solo

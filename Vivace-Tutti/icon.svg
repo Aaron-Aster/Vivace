@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="vt-ensemble-coral" x1="6" y1="25" x2="14" y2="32" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8A73"/>
+      <stop offset="1" stop-color="#FF5C7A"/>
+    </linearGradient>
+    <linearGradient id="vt-ensemble-gold" x1="16" y1="23" x2="24" y2="30" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD37A"/>
+      <stop offset="1" stop-color="#FFAA5C"/>
+    </linearGradient>
+    <linearGradient id="vt-ensemble-mint" x1="25" y1="20" x2="33" y2="27" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6BE8C2"/>
+      <stop offset="1" stop-color="#39C8B5"/>
+    </linearGradient>
+    <linearGradient id="vt-ensemble-indigo" x1="10" y1="6" x2="30" y2="25" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8E9BFF"/>
+      <stop offset="1" stop-color="#5A5FEA"/>
+    </linearGradient>
+  </defs>
+  <path d="M10.5 26V10.5L27.5 7.5V23" stroke="url(#vt-ensemble-indigo)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M10.5 10.5L27.5 7.5" stroke="url(#vt-ensemble-indigo)" stroke-width="3" stroke-linecap="round"/>
+  <rect x="6" y="24.5" width="8.5" height="6.4" rx="3.2" transform="rotate(-13 10.25 27.7)" fill="url(#vt-ensemble-coral)"/>
+  <rect x="16" y="22.5" width="8.5" height="6.4" rx="3.2" transform="rotate(-13 20.25 25.7)" fill="url(#vt-ensemble-gold)"/>
+  <rect x="25" y="19.5" width="8.5" height="6.4" rx="3.2" transform="rotate(-13 29.25 22.7)" fill="url(#vt-ensemble-mint)"/>
+  <circle cx="26.2" cy="6.9" r="1.6" fill="#FFE2A8"/>
+</svg>

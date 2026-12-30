@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vivace Coda · Session bin",
+    "description": "Move unwanted sessions to a restorable bin: cold sessions go immediately, idle ones still in memory are archived and suspended until released or the next start. Permanent deletion is confirmed, auto-clean is off by default, and only the session core is touched."
+  }
+}

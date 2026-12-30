@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" fill="none">
+  <defs>
+    <linearGradient id="vs-frame" x1="7" y1="7" x2="29" y2="29" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#8E9BFF"/>
+      <stop offset="1" stop-color="#5A5FEA"/>
+    </linearGradient>
+    <linearGradient id="vs-coral" x1="11" y1="19" x2="18" y2="26" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FF8A73"/>
+      <stop offset="1" stop-color="#FF5C7A"/>
+    </linearGradient>
+    <linearGradient id="vs-mint" x1="19" y1="17" x2="26" y2="24" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#6BE8C2"/>
+      <stop offset="1" stop-color="#39C8B5"/>
+    </linearGradient>
+    <linearGradient id="vs-gold" x1="15" y1="10" x2="25" y2="16" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#FFD37A"/>
+      <stop offset="1" stop-color="#FFAA5C"/>
+    </linearGradient>
+  </defs>
+  <!-- 全屏取景框 -->
+  <path d="M7 12V7h5M24 7h5v5M29 24v5h-5M12 29H7v-5" stroke="url(#vs-frame)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- 舞台中央的双音符：全屏只留独奏 -->
+  <path d="M15 22.5V11.8L23.5 10v10.4" stroke="url(#vs-frame)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+  <path d="M15 11.8L23.5 10v3.4L15 15.2z" fill="url(#vs-gold)"/>
+  <ellipse cx="13.2" cy="22.8" rx="3.2" ry="2.3" transform="rotate(-18 13.2 22.8)" fill="url(#vs-coral)"/>
+  <ellipse cx="21.7" cy="20.7" rx="3.2" ry="2.3" transform="rotate(-18 21.7 20.7)" fill="url(#vs-mint)"/>
+</svg>

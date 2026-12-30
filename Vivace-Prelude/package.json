@@ -1,0 +1,64 @@
+{
+  "name": "dsh-vivace-prelude",
+  "version": "0.4.0",
+  "license": "MIT",
+  "author": "Aaron-Aster",
+  "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Prelude#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aaron-Aster/Vivace.git",
+    "directory": "Vivace-Prelude"
+  },
+  "bugs": {
+    "url": "https://github.com/Aaron-Aster/Vivace/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "vivace",
+    "prelude",
+    "prompt-injection",
+    "memory-cards",
+    "compaction",
+    "DSH插件",
+    "注入面板",
+    "记忆卡",
+    "历史压缩"
+  ],
+  "description": "轻量注入面板：在当前会话的画布上整理记忆块，把需要长期保留的内容注入系统提示，并按需压缩历史。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/core.js",
+    "client.js",
+    "cordis.patch.yml",
+    "LICENSE",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check lib/core.js && node --check client.js",
+    "test": "node tests/core.test.mjs && node tests/host.test.mjs"
+  },
+  "peerDependencies": {
+    "dsh-vivace-tutti": "^0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

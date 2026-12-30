@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vivace Tutti · 插件底座",
+    "description": "Vivace 功能插件共用的底层兼容底座：把 DSH 官方接口转接成稳定调用。功能插件需先装底座，不再各自直接依赖官方接口。"
+  }
+}

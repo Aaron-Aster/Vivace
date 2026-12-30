@@ -1,0 +1,65 @@
+{
+  "name": "dsh-vivace-coda",
+  "version": "0.3.1",
+  "license": "MIT",
+  "author": "Aaron-Aster",
+  "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Coda#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aaron-Aster/Vivace.git",
+    "directory": "Vivace-Coda"
+  },
+  "bugs": {
+    "url": "https://github.com/Aaron-Aster/Vivace/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "vivace",
+    "coda",
+    "session-trash",
+    "recycle-bin",
+    "delete-session",
+    "DSH插件",
+    "会话回收站",
+    "恢复会话",
+    "彻底删除"
+  ],
+  "description": "会话回收站：把不要的会话移入回收站，可恢复、可彻底删除；只清会话核心，默认不自动清理。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/core.js",
+    "lib/trash.js",
+    "client.js",
+    "cordis.patch.yml",
+    "LICENSE",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check lib/core.js && node --check lib/trash.js && node --check client.js",
+    "test": "node tests/core.test.mjs && node tests/host.test.mjs"
+  },
+  "peerDependencies": {
+    "dsh-vivace-tutti": "^0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

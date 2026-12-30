@@ -1,0 +1,6 @@
+{
+  "meta": {
+    "title": "Vivace Prelude · Injection panel",
+    "description": "A lightweight injection panel: organize memory blocks on the current session's canvas, inject what should persist into the system prompt, and compact history on demand."
+  }
+}

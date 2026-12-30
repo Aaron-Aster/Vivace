@@ -1,0 +1,61 @@
+{
+  "name": "dsh-vivace-solo",
+  "version": "0.1.1",
+  "license": "MIT",
+  "author": "Aaron-Aster",
+  "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Solo#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aaron-Aster/Vivace.git",
+    "directory": "Vivace-Solo"
+  },
+  "bugs": {
+    "url": "https://github.com/Aaron-Aster/Vivace/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "vivace",
+    "solo",
+    "fullscreen",
+    "f11",
+    "DSH插件",
+    "独奏全屏",
+    "全屏"
+  ],
+  "description": "全屏模式：按 F11 或 Ctrl+Shift+F 让 DSH 窗口进入/退出系统全屏，全屏时右上角提供退出按钮。依赖 Vivace Tutti 底座。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "client.js",
+    "cordis.patch.yml",
+    "LICENSE",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check client.js",
+    "test": "node tests/client.test.mjs"
+  },
+  "peerDependencies": {
+    "dsh-vivace-tutti": "^0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}
