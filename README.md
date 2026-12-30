@@ -31,8 +31,6 @@
 
 ## 从 GitHub / npm / DSH 发现页安装
 
-> 发布状态（2026-12-31）：GitHub 仓库已发布；npm 四个包等待 npm 账号重新登录后发布，发布完成前“npm 包名安装”和 DSH 发现页一键安装暂不可用。
-
 - GitHub 仓库：<https://github.com/Aaron-Aster/Vivace>
 - npm 包：`dsh-vivace-tutti`（底座，先装）、`dsh-vivace-prelude`、`dsh-vivace-coda`、`dsh-vivace-solo`
 - DSH 插件市场索引（格式 1 JSON）：<https://raw.githubusercontent.com/Aaron-Aster/Vivace/main/index.json>
@@ -55,7 +53,7 @@ dsh-vivace-coda
 dsh-vivace-solo
 ```
 
-项目维护者发布新版时，在对应插件目录运行 `pnpm publish --access public`（或 `npm publish`），再更新本仓库的 `index.json` 版本、`publishTimestamp` 并推送。
+项目维护者发布新版时，在对应插件目录运行 `npm publish --access public`（需要已登录 npm 且两步验证可通过；也可改用带 Bypass 2FA 权限的自动化 token），再更新本仓库的 `index.json` 版本、`publishTimestamp` 并推送。
 
 ## 命名由来
 
