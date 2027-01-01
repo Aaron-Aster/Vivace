@@ -5,8 +5,8 @@
     "en": "Vivace · DSH companion plugins"
   },
   "description": {
-    "zh": "一个痛点，一个插件：共享底座 Tutti，加注入面板 Prelude、会话回收站 Coda、独奏全屏 Solo。",
-    "en": "One pain point per plugin: shared base Tutti, injection canvas Prelude, session recycle bin Coda, and fullscreen Solo."
+    "zh": "一个痛点，一个插件：共享底座 Tutti，加注入面板 Prelude、会话回收站 Coda、全屏模式 Solo、模型显示与档位 Mascherata。",
+    "en": "One pain point per plugin: shared base Tutti, injection canvas Prelude, session recycle bin Coda, fullscreen Solo, and model display & gears Mascherata."
   },
   "metadata": {
     "categories": {
@@ -89,8 +89,8 @@
       },
       "versions": [
         {
-          "version": "0.2.1",
-          "publishTimestamp": 1798653001,
+          "version": "0.2.2",
+          "publishTimestamp": 1798819913,
           "source": {
             "type": "npm"
           },
@@ -212,7 +212,7 @@
     {
       "name": "dsh-vivace-solo",
       "title": {
-        "zh": "Vivace Solo · 独奏全屏",
+        "zh": "Vivace Solo · 全屏模式",
         "en": "Vivace Solo · Fullscreen mode"
       },
       "description": {
@@ -236,7 +236,7 @@
           "solo",
           "fullscreen",
           "f11",
-          "独奏全屏",
+          "全屏模式",
           "全屏",
           "F11",
           "系统全屏"
@@ -249,8 +249,62 @@
       },
       "versions": [
         {
-          "version": "0.1.1",
-          "publishTimestamp": 1798652973,
+          "version": "0.1.2",
+          "publishTimestamp": 1798819802,
+          "source": {
+            "type": "npm"
+          },
+          "engines": {
+            "dsh": "^0.4.0-rc.1"
+          }
+        }
+      ]
+    },
+    {
+      "name": "dsh-vivace-mascherata",
+      "title": {
+        "zh": "Vivace Mascherata · 模型显示与档位",
+        "en": "Vivace Mascherata · Model Display & Gears"
+      },
+      "description": {
+        "zh": "模型显示与档位：只改显示不改真实模型——会话级富文本显示名、自定义推理档位滑杆与 12 种流光特效，可选沉浸式模型选择器。需要先安装 dsh-vivace-tutti 0.2.2+。",
+        "en": "Model display and gears without touching the real model: per-session rich-text display names, custom reasoning sliders with 12 effects, and an optional immersive model picker. Requires dsh-vivace-tutti 0.2.2+."
+      },
+      "icon": "https://raw.githubusercontent.com/Aaron-Aster/Vivace/main/Vivace-Mascherata/icon.svg",
+      "author": "Aaron-Aster",
+      "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Mascherata#readme",
+      "repository": {
+        "url": "https://github.com/Aaron-Aster/Vivace",
+        "directory": "Vivace-Mascherata"
+      },
+      "metadata": {
+        "category": "interface",
+        "keywords": [
+          "dsh",
+          "dsh-plugin",
+          "deepseek-harness",
+          "vivace",
+          "mascherata",
+          "model-display-name",
+          "reasoning-effort",
+          "model-picker",
+          "DSH插件",
+          "模型显示名",
+          "推理档位",
+          "沉浸模式",
+          "模型显示与档位",
+          "档位特效"
+        ],
+        "labels": [
+          "vivace",
+          "zh-cn"
+        ],
+        "sortKeys": {}
+      },
+      "versions": [
+        {
+          "version": "0.1.0",
+          "publishTimestamp": 1798819811,
           "source": {
             "type": "npm"
           },

@@ -1,0 +1,64 @@
+{
+  "name": "dsh-vivace-mascherata",
+  "version": "0.1.0",
+  "license": "MIT",
+  "author": "Aaron-Aster",
+  "homepage": "https://github.com/Aaron-Aster/Vivace/tree/main/Vivace-Mascherata#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Aaron-Aster/Vivace.git",
+    "directory": "Vivace-Mascherata"
+  },
+  "bugs": {
+    "url": "https://github.com/Aaron-Aster/Vivace/issues"
+  },
+  "keywords": [
+    "dsh",
+    "dsh-plugin",
+    "deepseek-harness",
+    "vivace",
+    "mascherata",
+    "model-display-name",
+    "reasoning-effort",
+    "model-picker",
+    "DSH插件",
+    "模型显示名",
+    "推理档位",
+    "沉浸模式"
+  ],
+  "description": "模型显示与档位：只改显示不改真实模型的会话级显示名、自定义推理档位滑杆与可选沉浸式模型选择器。",
+  "type": "module",
+  "main": "./index.js",
+  "exports": {
+    ".": "./index.js",
+    "./client": "./client.js",
+    "./locale/*.json": "./locale/*.json",
+    "./icon": "./icon.svg",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "index.js",
+    "lib/core.js",
+    "client.js",
+    "cordis.patch.yml",
+    "LICENSE",
+    "locale/*.json",
+    "icon.svg",
+    "README.md"
+  ],
+  "scripts": {
+    "check": "node --check index.js && node --check lib/core.js && node --check client.js",
+    "test": "node tests/core.test.mjs && node tests/host.test.mjs && node tests/client.test.mjs"
+  },
+  "peerDependencies": {
+    "dsh-vivace-tutti": "^0.2.0"
+  },
+  "dsh": {
+    "bundle": {
+      "patch": "./cordis.patch.yml"
+    },
+    "client": {
+      "platform": "web"
+    }
+  }
+}

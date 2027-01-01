@@ -217,6 +217,7 @@ test('client base provides the vivace service and UI/RPC/locale helpers', async 
   assert.equal(api.capabilities().locale, true)
   assert.equal(api.capabilities().contextMenu, false)
   assert.equal(api.capabilities().sessionList, true)
+  assert.equal(api.capabilities().settingsNavigation, false)
   assert.deepEqual(api.selection.current(), 's1')
 
   const seenSelection = []
@@ -254,6 +255,14 @@ test('client base provides the vivace service and UI/RPC/locale helpers', async 
 
   assert.equal(await api.sessionsList.refresh(), true)
   assert.equal(host.state.refreshCount, 1)
+
+  const opened = []
+  host.addService('settingsNavigation', { open(target) { opened.push(target) } })
+  assert.equal(api.capabilities().settingsNavigation, true)
+  assert.equal(api.ui.openSettings('vivace-mascherata'), true)
+  assert.equal(opened.length, 1)
+  assert.equal(opened[0].section, 'vivace-mascherata')
+  assert.equal(api.ui.openSettings(''), false)
 })
 
 test('session list watchdog retries a stalled first pull once and disarms when ready', async () => {
@@ -304,10 +313,14 @@ test('client base maps every logical slot name to its official slot', () => {
   const { api, host } = base()
   const expected = {
     'input.toolbar.left': 'conversation.input.left',
+    'input.toolbar.right': 'conversation.input.right',
     overlay: 'shell.overlay',
     'settings.page': 'settings.section',
     'settings.icon': 'settings.section.icon',
     'contextMenu.icon': 'contextMenu.icon',
+    'model.label': 'conversation.input.model.label',
+    'model.options': 'conversation.input.model.options',
+    'model.pane': 'conversation.input.model.pane',
   }
   for (const [logical, official] of Object.entries(expected)) {
     const off = api.ui.registerSlot(logical, { id: 'x-' + logical, key: 'k-' + logical, order: 5 }, () => null)

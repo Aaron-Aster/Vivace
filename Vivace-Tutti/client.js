@@ -17,10 +17,14 @@ window.__ModuleLoader__.load({
     }
     const SLOT_MAP = {
       'input.toolbar.left': 'conversation.input.left',
+      'input.toolbar.right': 'conversation.input.right',
       overlay: 'shell.overlay',
       'settings.page': 'settings.section',
       'settings.icon': 'settings.section.icon',
       'contextMenu.icon': 'contextMenu.icon',
+      'model.label': 'conversation.input.model.label',
+      'model.options': 'conversation.input.model.options',
+      'model.pane': 'conversation.input.model.pane',
     }
 
     return {
@@ -56,12 +60,57 @@ window.__ModuleLoader__.load({
           return () => { try { el.remove() } catch { /* already gone */ } }
         }
 
+        function openSettings(sectionId) {
+          const service = getService('settingsNavigation')
+          if (!service || typeof service.open !== 'function' || typeof sectionId !== 'string' || !sectionId) return false
+          try {
+            service.open({ section: sectionId })
+            return true
+          } catch {
+            return false
+          }
+        }
+
         // ------------------------------------------------------- session list
         async function refreshSessionList() {
           const service = getService('sessions')
           if (!service || typeof service.refresh !== 'function') return false
           await service.refresh()
           return true
+        }
+
+        // ------------------------------------------------------- model selection
+        // Feature plugins only see this stable facade; the official client
+        // services stay inside the base package.
+        const modelDirectoryCache = new Map()
+        function modelService() {
+          return getService('modelDirectories')
+        }
+        function modelDirectory(sessionId) {
+          if (typeof sessionId !== 'string' || !sessionId) return null
+          const service = modelService()
+          if (!service || typeof service.directoryFor !== 'function') return null
+          if (modelDirectoryCache.has(sessionId)) return modelDirectoryCache.get(sessionId)
+          let directory = null
+          try { directory = service.directoryFor(sessionId) } catch { directory = null }
+          if (!directory || !directory.store || typeof directory.store.getSnapshot !== 'function') return null
+          const facade = {
+            getSnapshot: () => directory.store.getSnapshot(),
+            subscribe: (listener) => directory.store.subscribe(listener),
+            load: () => directory.load(),
+            select: (selection) => directory.select(selection),
+          }
+          modelDirectoryCache.set(sessionId, facade)
+          return facade
+        }
+        async function readModelCatalog() {
+          const service = modelService()
+          if (!service || typeof service.readCatalog !== 'function') return null
+          try { return await service.readCatalog() } catch { return null }
+        }
+        function modelCatalogState() {
+          const service = modelService()
+          return service && service.catalogState ? service.catalogState : null
         }
 
         // DSH 0.4.0-rc.2 only pulls the full Session list once when the
@@ -323,17 +372,25 @@ window.__ModuleLoader__.load({
               selection: Boolean(directSelection() || selectedSessionId !== null),
               contextMenu: Boolean(contextMenus && typeof contextMenus.register === 'function'),
               sessionList: Boolean(getService('sessions')?.refresh),
+              modelSelection: Boolean(modelService()),
+              settingsNavigation: Boolean(getService('settingsNavigation')?.open),
             }
           },
           locale: { active: activeLocale },
           rpc: { call: rpcCall },
-          ui: { registerSlot, registerStyle },
+          ui: { registerSlot, registerStyle, openSettings },
           selection: {
             current: currentSessionId,
             subscribe: subscribeSelectedSession,
           },
           sessionsList: { refresh: refreshSessionList },
           contextMenu: { registerSessionAction },
+          model: {
+            available: () => Boolean(modelService()),
+            directory: modelDirectory,
+            readCatalog: readModelCatalog,
+            catalogState: modelCatalogState,
+          },
         }
 
         ctx.provide('vivace', vivace)

@@ -64,11 +64,12 @@ export function apply(ctx) {
 | 能力 | 调用 | 返回 / 说明 |
 |---|---|---|
 | 版本 | `vivace.apiVersion` | 当前为 `1` |
-| 能力清单 | `vivace.capabilities()` | `{ apiVersion, routes, prompt, sessions, compaction, workspaces, persistedSessions, lifecycle }`；每项是布尔值 |
+| 能力清单 | `vivace.capabilities()` | `{ apiVersion, routes, prompt, promptVariables, sessions, compaction, workspaces, persistedSessions, lifecycle }`；每项是布尔值 |
 | DSH 数据根目录 | `vivace.paths.dshHome()` | `DSH_HOME` 目录字符串 |
 | 会话数据根目录 | `vivace.paths.sessionDataRoot()` | 会话数据包根目录。默认 `<DSH_HOME>/vivace-session-data`；读取 `<DSH_HOME>/vivace-tutti/config.json` 的 `sessionDataRoot`（绝对路径，或相对 `DSH_HOME`） |
 | 路由 | `vivace.routes.register(method, handler, options?)` | 返回注销函数。`handler(payload, signal)` 的返回值进入 `{ ok: true, value }`；抛错进 `{ ok: false, error: { code, message, details } }`。`options.requireSessionId: true` 时底座先校验 `payload.sessionId`，不合法返回 `INVALID_ARGUMENT` / `INVALID_SESSION`。未分类错误默认码 `VIVACE_FAILED` |
 | 注入段 | `vivace.prompt.register(section)` | 原样转给 DSH 系统提示段，返回注销函数 |
+| 提示词变量覆盖 | `vivace.prompt.onVariables(provider)` | `provider({ sessionId, provider, model })` 返回 `{ 变量名: 字符串 }`，只影响提示词里的 `{{变量}}`（例如 `model`）；返回注销函数。用来伪造显示身份，不改真实模型/请求 |
 | 会话是否活着 | `vivace.sessions.isLive(sessionId)` | 布尔值（会话或 agent 已加载） |
 | 会话是否运行中 | `vivace.sessions.isRunning(sessionId)` | 布尔值（agent 状态为 `running`） |
 | 实时会话快照 | `vivace.sessions.read(sessionId)` | 无会话或无 agent 返回 `null`；否则 `{ revision, nodes, events }`。`revision` 用于确认压缩前后历史没变 |
@@ -120,8 +121,8 @@ export function apply(ctx) {
 | `vivace.files.tmpDir(sessionId, owner?)` / `cacheDir(sessionId, owner?)` | `<会话包>/tmp[/owner]` 与 `<会话包>/cache[/owner]`，会创建 |
 | `vivace.files.rootBundleDir(rootId)` / `rootBundleExists(rootId)` | 顶层会话包路径 / 是否存在 |
 | `vivace.files.removeSessionBundle(rootId)` | 删除该根会话的整棵数据包子树，返回原来是否存在；只允许删除数据根 `sessions` 下的真实目录 |
-| `vivace.files.onCleanup(owner, handler)` | 注册清理钩子，返回注销函数。`handler(sessionIds)` 可为异步；**只在彻底删除（而非进回收站/恢复）时**由删除方调用 |
-| `await vivace.files.runCleanup(sessionIds)` | 以隔离方式逐个调用所有清理钩子，返回 `{ ok, errors }`；单个钩子抛错不会中断其他插件 |
+| `vivace.files.onCleanup(owner, handler)` | 注册清理钩子，返回注销函数。`handler(sessionId)` 可为异步；**实际实现逐个会话调用，每次传单个 `sessionId` 字符串**（旧文档误写为数组；需要兼容两种形状的旧钩子可自行同时接受 string/array）；**只在彻底删除（而非进回收站/恢复）时**由删除方调用 |
+| `await vivace.files.runCleanup(sessionIds)` | 接收待清理的会话 ID 数组，以隔离方式对每个 `sessionId` 逐个调用所有清理钩子，返回 `{ ok, errors }`；单个钩子抛错不会中断其他插件 |
 
 规则：
 
@@ -160,15 +161,18 @@ return { inject, apply }
 | 能力 | 调用 | 说明 |
 |---|---|---|
 | 版本 | `vivace.apiVersion` | 当前为 `1` |
-| 能力清单 | `vivace.capabilities()` | `{ apiVersion, ui, rpc, locale, selection, contextMenu, sessionList }` |
+| 能力清单 | `vivace.capabilities()` | `{ apiVersion, ui, rpc, locale, selection, contextMenu, sessionList, modelSelection, settingsNavigation }` |
 | 当前语言 | `vivace.locale.active()` | 例如 `zh`、`en`；读不到时回退 `zh` |
 | RPC | `await vivace.rpc.call(method, payload?, signal?)` | 调用底座路由注册的同名 method；失败时抛 `Error`，`message` 为服务端错误信息；返回值是 `{ ok: true, value }` 里的 `value` |
 | 注册界面 | `vivace.ui.registerSlot(logicalName, options, Component)` | 返回注销函数；逻辑名见 3.2 |
 | 注册样式 | `vivace.ui.registerStyle(cssText)` | 返回注销函数 |
+| 打开设置页 | `vivace.ui.openSettings(sectionId)` | 通过官方 `settingsNavigation` 打开指定的 `settings.section`，成功返回 `true`；能力缺失或不支持返回 `false`，不抛错 |
 | 当前选中会话 | `vivace.selection.current()` | 选中会话 id 或 `null` |
 | 订阅选中会话 | `vivace.selection.subscribe(listener)` | 立即用当前值调用一次；之后选中会话变化再调用；返回取消函数 |
 | 刷新会话列表 | `await vivace.sessionsList.refresh()` | 调到底座可用的会话列表服务时返回 `true`，没有该能力返回 `false` |
 | 会话右键菜单 | `vivace.contextMenu.registerSessionAction(definition)` | 返回注销函数；定义见 3.3 |
+| 模型目录 | `await vivace.model.readCatalog()` / `vivace.model.catalogState()` | 读取 DSH 模型目录快照（`status`、`value.groups` 等原始只读快照） |
+| 模型选择 | `vivace.model.directory(sessionId)` | 返回 `{ getSnapshot(), subscribe(fn), load(), select({ provider, model, reasoningEffort? }) }` 或 `null`；只有这里能读取当前真实模型/档位并提交真实选择 |
 
 ### 3.2 插槽逻辑名
 
@@ -177,10 +181,14 @@ return { inject, apply }
 | 逻辑名 | 用途 | 底座默认映射的官方插槽 |
 |---|---|---|
 | `input.toolbar.left` | 输入框工具栏左侧按钮 | `conversation.input.left` |
+| `input.toolbar.right` | 输入框工具栏右侧（模型按钮左侧） | `conversation.input.right` |
 | `overlay` | 全局浮层 / 确认框 / 提示条 | `shell.overlay` |
 | `settings.page` | 设置页的一个页面 | `settings.section` |
 | `settings.icon` | 设置页侧栏图标 | `settings.section.icon` |
 | `contextMenu.icon` | 右键菜单动作图标 | `contextMenu.icon` |
+| `model.label` | 模型显示名（输入框触发按钮与模型菜单行） | `conversation.input.model.label` |
+| `model.options` | 模型菜单底部附加项（可调用 `openPane`） | `conversation.input.model.options` |
+| `model.pane` | 模型菜单里的自定义详情面板 | `conversation.input.model.pane` |
 
 `options` 会原样合并成底座注册选项，`name` 由底座填，不要在 `options` 里再写 `name`。组件收到的 props 由 DSH 插槽给出，底座不裁剪。
 

@@ -22,6 +22,7 @@ export function apply(ctx) {
   const preStepHandlers = new Set()
   const disposedHandlers = new Set()
   const unarchiveHandlers = new Set()
+  const variableProviders = new Set()
 
   const service = (serviceName) => {
     try {
@@ -366,6 +367,7 @@ export function apply(ctx) {
         apiVersion: API_VERSION,
         routes: typeof ctx.connection?.fetch?.register === 'function',
         prompt: Boolean(ctx.systemPrompt && typeof ctx.systemPrompt.section === 'function'),
+        promptVariables: Boolean(ctx.systemPrompt && typeof ctx.on === 'function' && ctx.on),
         sessions: Boolean(ctx.sessions && ctx.agents),
         compaction: compactionAvailable(),
         workspaces: Boolean(service('workspaceRegistry')),
@@ -390,6 +392,11 @@ export function apply(ctx) {
       register(section) {
         if (!ctx.systemPrompt || typeof ctx.systemPrompt.section !== 'function') throw codeError('CAPABILITY_UNAVAILABLE', 'systemPrompt.section')
         return ctx.systemPrompt.section(section)
+      },
+      onVariables(provider) {
+        if (typeof provider !== 'function') throw codeError('INVALID_ARGUMENT', 'prompt-variables')
+        variableProviders.add(provider)
+        return () => { variableProviders.delete(provider) }
       },
     },
 
@@ -548,6 +555,34 @@ export function apply(ctx) {
       try { handler({ sessionId }) } catch (error) { warn('vivace', 'workspace/session-unarchiving handler failed', error) }
     }
   })
+
+  // Keep prompt variable overrides additive: providers return a plain
+  // name -> string patch for the current model assembly. The actual model
+  // selection and API request fields are never touched.
+  if (typeof ctx.on === 'function') {
+    ctx.on('system-prompt/assemble', async (assembly, context, next) => {
+      const result = await next()
+      if (!result || typeof result !== 'object' || !result.variables || typeof result.variables !== 'object') return result
+      const sessionId = context?.session?.id ?? context?.agent?.session?.id ?? context?.agent?.id ?? null
+      const selection = context?.modelSelection
+      const agentOptions = context?.agent?.options
+      const provider = selection?.provider ?? agentOptions?.provider ?? null
+      const model = selection?.model ?? agentOptions?.model ?? null
+      for (const providerFn of [...variableProviders]) {
+        try {
+          const patch = await providerFn({ sessionId, provider, model })
+          if (patch && typeof patch === 'object') {
+            for (const [name, value] of Object.entries(patch)) {
+              if (typeof value === 'string') result.variables[name] = value
+            }
+          }
+        } catch (error) {
+          warn('vivace', 'prompt variable provider failed', error)
+        }
+      }
+      return result
+    }, { prepend: true })
+  }
 
   ctx.provide('vivace', vivace)
 }

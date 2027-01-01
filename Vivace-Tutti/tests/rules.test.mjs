@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 const HERE = dirname(fileURLToPath(import.meta.url))
 const ROOT = join(HERE, '..', '..')
 const BASE = join(ROOT, 'Vivace-Tutti')
-const FEATURES = ['Vivace-Prelude', 'Vivace-Coda', 'Vivace-Solo']
+const FEATURES = ['Vivace-Prelude', 'Vivace-Coda', 'Vivace-Solo', 'Vivace-Mascherata']
 
 function readJson(file) { return JSON.parse(readFileSync(file, 'utf8')) }
 

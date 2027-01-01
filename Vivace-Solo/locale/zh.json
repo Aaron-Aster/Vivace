@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "Vivace Solo · 独奏全屏",
+    "title": "Vivace Solo · 全屏模式",
     "description": "全屏模式：按 F11 或 Ctrl+Shift+F 让 DSH 窗口进入/退出系统全屏，全屏时右上角有一个小退出按钮。依赖 Vivace Tutti 底座，不会隐藏 DSH 侧栏或改动对话内容。"
   }
 }
